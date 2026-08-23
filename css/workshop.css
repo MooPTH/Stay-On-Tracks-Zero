@@ -1,0 +1,291 @@
+﻿/* Station Hub & Workshop */
+#station-hub {
+  padding: 16px 24px;
+}
+
+.hub-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--brass-gold);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.hub-title-area h2 {
+  font-size: 22px;
+  color: #fef08a;
+  letter-spacing: 2px;
+}
+
+.hub-currency-box {
+  background: rgba(41, 16, 4, 0.85);
+  border: 2px solid var(--brass-gold);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 14px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.6);
+}
+
+.hub-nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.hub-tabs-list {
+  display: flex;
+  gap: 8px;
+}
+
+.hub-tab-btn {
+  padding: 8px 18px;
+  font-size: 12px;
+}
+
+.hub-tab-btn.active {
+  background: linear-gradient(180deg, #b45309 0%, #451a03 100%);
+  border-color: #fde047;
+  color: #fff;
+  box-shadow: 0 0 12px var(--brass-glow);
+}
+
+.hub-action-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-depart {
+  background: linear-gradient(180deg, #15803d 0%, #14532d 100%);
+  border-color: #4ade80;
+  font-size: 14px;
+  padding: 8px 22px;
+}
+.btn-depart:hover {
+  background: linear-gradient(180deg, #16a34a 0%, #166534 100%);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.6);
+}
+
+.btn-gacha-trigger {
+  background: linear-gradient(180deg, #7e22ce 0%, #4c1d95 100%);
+  border-color: #c084fc;
+}
+
+/* Workshop Sub-Panels */
+.workshop-container {
+  display: flex;
+  gap: 16px;
+  height: 420px;
+}
+
+.workshop-left-panel {
+  width: 280px;
+  background: rgba(20, 13, 8, 0.85);
+  border: 2px solid var(--copper);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.workshop-right-panel {
+  flex: 1;
+  background: rgba(20, 13, 8, 0.85);
+  border: 2px solid var(--copper);
+  border-radius: 6px;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.stat-gauge {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(120, 53, 15, 0.3);
+}
+
+.stat-lbl { color: #cbd5e1; }
+.stat-val { font-weight: bold; color: #fef08a; }
+
+.gear-category-title {
+  font-size: 13px;
+  color: #fbbf24;
+  text-transform: uppercase;
+  margin: 12px 0 6px 0;
+  border-bottom: 1px solid var(--brass-gold);
+  padding-bottom: 3px;
+}
+
+.gear-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.gear-card {
+  background: #24160d;
+  border: 2px solid #78350f;
+  border-radius: 6px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.15s ease;
+}
+
+.gear-card.equipped {
+  border-color: #4ade80;
+  background: #1c271c;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.3);
+}
+
+.gear-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.gear-icon { font-size: 18px; }
+.gear-name { font-size: 12px; font-weight: bold; color: #fef08a; flex: 1; }
+.gear-badge { font-size: 9px; padding: 2px 4px; border: 1px solid; border-radius: 3px; }
+.gear-stats { font-size: 10px; color: #94a3b8; margin-bottom: 6px; line-height: 1.3; }
+.gear-desc { font-size: 10px; color: #cbd5e1; line-height: 1.2; margin-bottom: 8px; }
+.attribute-highlight { color: #facc15; }
+
+.btn-gear-action {
+  width: 100%;
+  padding: 5px;
+  font-size: 11px;
+}
+
+/* Deck Builder */
+.deckbuilder-container {
+  display: flex;
+  gap: 16px;
+  height: 420px;
+}
+
+.deck-active-panel {
+  width: 340px;
+  background: rgba(20, 13, 8, 0.85);
+  border: 2px solid var(--copper);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.deck-count-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: bold;
+  color: #fef08a;
+  border-bottom: 2px solid var(--brass-gold);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+#active-deck-grid {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.deck-card-item {
+  background: #24160d;
+  border: 1px solid #78350f;
+  border-radius: 4px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deck-card-icon { font-size: 16px; }
+.deck-card-info { flex: 1; }
+.deck-card-title { font-size: 11px; font-weight: bold; color: #fef08a; }
+.deck-card-qty { color: #f59e0b; }
+.deck-card-type { font-size: 9px; color: #94a3b8; }
+.btn-deck-remove { padding: 2px 8px; font-size: 12px; background: #7f1d1d; border-color: #ef4444; }
+
+.collection-panel {
+  flex: 1;
+  background: rgba(20, 13, 8, 0.85);
+  border: 2px solid var(--copper);
+  border-radius: 6px;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+#collection-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.collection-card-item {
+  background: #24160d;
+  border: 2px solid #78350f;
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.collection-card-item.not-owned { opacity: 0.45; }
+.card-top-row { display: flex; justify-content: space-between; align-items: center; }
+.card-rarity-badge { font-size: 8.5px; border: 1px solid; padding: 1px 4px; border-radius: 2px; }
+.card-name { font-size: 11px; font-weight: bold; color: #fef08a; margin: 4px 0 2px 0; }
+.card-type-tag { font-size: 8.5px; color: #94a3b8; text-transform: uppercase; margin-bottom: 4px; }
+.card-desc { font-size: 9.5px; color: #cbd5e1; line-height: 1.2; margin-bottom: 6px; }
+.card-ownership { font-size: 9px; color: #fbbf24; margin-bottom: 6px; }
+.btn-deck-add { width: 100%; padding: 4px; font-size: 10px; }
+
+/* Inventory Grid */
+.inventory-container {
+  height: 420px;
+  overflow-y: auto;
+  background: rgba(20, 13, 8, 0.85);
+  border: 2px solid var(--copper);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.inventory-section-title {
+  font-size: 14px;
+  color: #fef08a;
+  border-bottom: 2px solid var(--brass-gold);
+  padding-bottom: 4px;
+  margin: 14px 0 8px 0;
+  text-transform: uppercase;
+}
+
+.inv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.inv-item-card {
+  background: #24160d;
+  border: 1px solid #78350f;
+  border-radius: 4px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.inv-sell-price { color: #fbbf24; font-size: 11px; }
+.btn-sell { background: #78350f; border-color: #d97706; padding: 4px 8px; font-size: 10px; }
+.btn-sell:hover:not(:disabled) { background: #b45309; }

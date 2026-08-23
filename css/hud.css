@@ -1,0 +1,388 @@
+﻿/* Battle HUD & Gauges */
+#battle-hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.hud-top-bar {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.train-status-panel {
+  width: 320px;
+  background: rgba(20, 13, 8, 0.85);
+  border: 2px solid var(--brass-gold);
+  border-radius: 6px;
+  padding: 8px 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.8);
+}
+
+.hud-panel-title {
+  font-size: 11px;
+  color: #fbbf24;
+  letter-spacing: 1px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.hp-bar-container {
+  position: relative;
+  width: 100%;
+  height: 16px;
+  background: #262626;
+  border: 1px solid #78350f;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+#hud-hp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #dc2626 0%, #16a34a 60%);
+  width: 100%;
+  transition: width 0.15s linear;
+}
+
+#hud-shield-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: rgba(56, 189, 248, 0.7);
+  box-shadow: 0 0 8px #38bdf8;
+  width: 0%;
+}
+
+.hud-hp-stats-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+/* Center Sector Progress */
+.sector-progress-panel {
+  width: 280px;
+  background: rgba(20, 13, 8, 0.85);
+  border: 2px solid var(--copper);
+  border-radius: 6px;
+  padding: 8px 12px;
+  text-align: center;
+}
+
+.ride-progress-bar-wrap {
+  width: 100%;
+  height: 8px;
+  background: #262626;
+  border: 1px solid var(--brass-gold);
+  border-radius: 2px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+#hud-ride-progress {
+  height: 100%;
+  background: #f59e0b;
+  width: 0%;
+}
+
+/* Charge Meter Panel */
+.charge-panel {
+  width: 220px;
+  background: rgba(20, 13, 8, 0.85);
+  border: 2px solid var(--brass-gold);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.charge-bar-container {
+  width: 100%;
+  height: 14px;
+  background: #1c1917;
+  border: 1px solid #d97706;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+#hud-charge-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d97706 0%, #eab308 100%);
+  box-shadow: 0 0 8px rgba(234, 179, 8, 0.6);
+  width: 0%;
+  transition: width 0.15s ease-out;
+}
+
+/* Active Buffs Tray */
+#hud-active-buffs {
+  position: absolute;
+  top: 90px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.buff-chip {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid #38bdf8;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.6);
+}
+
+.buff-timer {
+  color: #38bdf8;
+  font-weight: bold;
+}
+
+/* Bottom Card Hand Dock */
+#card-hand-container {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(92px); /* Lowered when in shooting mode */
+  width: 820px;
+  max-width: 95%;
+  background: rgba(24, 16, 11, 0.95);
+  border: 3px solid #78350f;
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  padding: 8px 16px 14px 16px;
+  pointer-events: auto;
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.25s ease;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.8);
+  cursor: pointer;
+}
+
+#card-hand-container.raised-focus {
+  transform: translateX(-50%) translateY(0);
+  border-color: var(--brass-gold);
+  box-shadow: 0 -6px 25px rgba(0,0,0,0.9), 0 0 15px var(--brass-glow);
+}
+
+.hand-dock-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #fef08a;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+#hand-slots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Battle Card Item */
+.battle-card {
+  position: relative;
+  width: 118px;
+  height: 155px;
+  background: linear-gradient(180deg, #2a1b12 0%, #150d09 100%);
+  border: 2px solid #78350f;
+  border-radius: 6px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.8);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+}
+
+.battle-card:hover {
+  transform: translateY(-8px);
+  border-color: #fbbf24;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.9), 0 0 10px var(--brass-glow);
+}
+
+.battle-card.locked-card {
+  opacity: 0.55;
+  filter: grayscale(40%);
+  cursor: not-allowed;
+}
+.battle-card.locked-card:hover {
+  transform: none;
+  border-color: #78350f;
+  box-shadow: none;
+}
+
+.card-locked-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+.card-locked-overlay span {
+  font-size: 10px;
+  color: #94a3b8;
+  letter-spacing: 1px;
+  background: rgba(0,0,0,0.6);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.card-key-badge {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  background: var(--brass-gold);
+  color: #000;
+  font-size: 10px;
+  font-weight: 900;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #fef08a;
+}
+
+.battle-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-icon {
+  font-size: 18px;
+}
+
+.card-type {
+  font-size: 9px;
+  color: #cbd5e1;
+  text-transform: uppercase;
+}
+
+.battle-card-title {
+  font-size: 10.5px;
+  font-weight: bold;
+  color: #fef08a;
+  line-height: 1.2;
+  margin: 4px 0;
+}
+
+.battle-card-desc {
+  font-size: 9px;
+  color: #94a3b8;
+  line-height: 1.15;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.card-actions-row {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.btn-play-card {
+  flex: 1;
+  padding: 4px 2px;
+  font-size: 10px;
+}
+
+.btn-burn-card {
+  padding: 4px 6px;
+  font-size: 10px;
+  background: #7f1d1d;
+  border-color: #ef4444;
+}
+.btn-burn-card:hover:not(:disabled) {
+  background: #b91c1c;
+  border-color: #f87171;
+}
+
+/* Card Cooldown Overlay */
+.card-cooldown-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.cooldown-spinner {
+  font-size: 16px;
+  font-weight: bold;
+  color: #facc15;
+}
+
+/* Summary Rows in Modals */
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(120, 53, 15, 0.3);
+  font-size: 13px;
+}
+
+.total-row {
+  border-top: 2px solid var(--brass-gold);
+  border-bottom: none;
+  font-size: 15px;
+  font-weight: bold;
+  color: #fef08a;
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.victory-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.victory-card-pack-grid {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.victory-card-item {
+  flex: 1;
+  background: #1e130c;
+  border: 2px solid #78350f;
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+}
+.vcard-icon { font-size: 20px; margin-bottom: 4px; }
+.vcard-name { font-size: 10px; font-weight: bold; color: #fef08a; }
+.vcard-rarity { font-size: 8.5px; margin-top: 2px; }

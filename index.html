@@ -1,0 +1,296 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stay on Tracks: Zero</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/hud.css">
+  <link rel="stylesheet" href="css/workshop.css">
+  <link rel="stylesheet" href="css/gacha.css">
+</head>
+<body>
+  <div id="game-wrapper">
+    <!-- Main Game Canvas Viewport -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- 1. TITLE SCREEN OVERLAY -->
+    <div id="title-screen" class="overlay-screen">
+      <div class="title-box">
+        <h1 class="title-logo-main">Stay on Tracks: Zero</h1>
+        <p class="title-subtitle">ENDLESS STEAMPUNK SHOOT 'EM UP &bull; DECK BUILDING &bull; HAND MANAGEMENT</p>
+        <div class="title-menu-buttons">
+          <button id="btn-title-enter" class="title-btn">ENTER STATION</button>
+          <button id="btn-title-settings" class="title-btn">SETTINGS</button>
+          <button id="btn-title-changelog" class="title-btn">CHANGELOG</button>
+          <button id="btn-title-savedetails" class="title-btn">SAVE DETAILS</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SETTINGS MODAL -->
+    <div id="settings-modal" class="modal-dialog hidden">
+      <div class="modal-title">
+        <span>Settings</span>
+        <button class="btn-modal-close">&times;</button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13px;">
+        <label style="display: flex; justify-content: space-between;">
+          <span>Master Volume:</span>
+          <input type="range" id="setting-master-vol" min="0" max="1" step="0.05" value="0.8">
+        </label>
+        <label style="display: flex; justify-content: space-between;">
+          <span>SFX Volume:</span>
+          <input type="range" id="setting-sfx-vol" min="0" max="1" step="0.05" value="0.8">
+        </label>
+        <label style="display: flex; justify-content: space-between;">
+          <span>Music Volume:</span>
+          <input type="range" id="setting-music-vol" min="0" max="1" step="0.05" value="0.5">
+        </label>
+        <div style="font-size: 11px; color: #94a3b8; margin-top: 10px;">
+          Controls: Aim with Mouse, Left Click/Hold to Fire. Hover right side of screen (behind turret) to enter Off-Focus mode (raises tactical hand). Press 1-6 or Click to Play Cards. Right Click or Burn button to incinerate for +50% Charge.
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. CHANGELOG MODAL -->
+    <div id="changelog-modal" class="modal-dialog hidden">
+      <div class="modal-title">
+        <span>Changelog - v1.1.0</span>
+        <button class="btn-modal-close">&times;</button>
+      </div>
+      <div style="font-size: 12px; color: #cbd5e1; line-height: 1.5; max-height: 280px; overflow-y: auto;">
+        <p><strong>v1.1.0 Update - Control & Pace Refinements:</strong></p>
+        <ul style="margin-left: 20px; margin-top: 6px;">
+          <li>Off-focus Toggle State: Hovering to the right side (behind turret) raises the card hand and keeps it active until hovering right side again.</li>
+          <li>Strict Off-Focus Card Usage: Cards can only be played or burned while in off-focus mode, preventing accidental activations during turret firing.</li>
+          <li>Pacing Refinement: Slower, more readable enemy advance speeds and balanced wave intervals for deliberate tactical play.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4. SAVE DETAILS MODAL -->
+    <div id="save-details-modal" class="modal-dialog hidden">
+      <div class="modal-title">
+        <span>Save Management</span>
+        <button class="btn-modal-close">&times;</button>
+      </div>
+      <div id="save-details-content" style="font-size: 12px; line-height: 1.6; margin-bottom: 16px;"></div>
+      <div style="display: flex; gap: 8px; justify-content: space-between;">
+        <button id="btn-save-export">EXPORT JSON</button>
+        <button id="btn-save-import">IMPORT JSON</button>
+        <button id="btn-save-delete" style="background: #7f1d1d; border-color: #ef4444;">DELETE SAVE</button>
+      </div>
+      <input type="file" id="save-file-input" accept=".json" style="display: none;">
+    </div>
+
+    <!-- 5. STATION HUB & WORKSHOP OVERLAY -->
+    <div id="station-hub" class="overlay-screen hidden">
+      <div class="hub-header">
+        <div class="hub-title-area">
+          <h2 id="station-indicator-title">Station 1: Sector Outpost</h2>
+          <span style="font-size: 11px; color: #94a3b8;">Prepare turret frames, cores, modules, and configure tactical combat decks.</span>
+        </div>
+        <div class="hub-currency-box">
+          <span style="color: #cbd5e1;">Funds:</span> <strong class="btp-display-amount text-gold">1,000</strong> <span style="color: #f59e0b;">BTP</span>
+        </div>
+      </div>
+
+      <div class="hub-nav-row">
+        <div class="hub-tabs-list">
+          <button class="hub-tab-btn active" data-tab="workshop">🛠️ WORKSHOP</button>
+          <button class="hub-tab-btn" data-tab="deckbuilder">🃏 DECK BUILDER</button>
+          <button class="hub-tab-btn" data-tab="inventory">📦 INVENTORY & SELL</button>
+        </div>
+        <div class="hub-action-buttons">
+          <button id="btn-open-gacha" class="btn-gacha-trigger">⚡ SUPPLY EXTRACTION</button>
+          <button id="btn-depart-ride" class="btn-depart">🚂 DEPART RIDE</button>
+        </div>
+      </div>
+
+      <!-- Workshop Tab -->
+      <div id="tab-workshop" class="hub-tab-content workshop-container">
+        <div class="workshop-left-panel">
+          <h3 style="color: #fef08a; font-size: 14px; border-bottom: 1px solid var(--brass-gold); padding-bottom: 4px;">Weapon Telemetry</h3>
+          <div id="workshop-telemetry"></div>
+          <div style="margin-top: auto; font-size: 10.5px; color: #94a3b8; line-height: 1.3;">
+            Turret Power grants 0.5x base damage. Weight determines aim traverse inertia. Stability reduces recoil dispersion.
+          </div>
+        </div>
+        <div class="workshop-right-panel">
+          <div class="gear-category-title">1. Turret Chassis Frame</div>
+          <div id="workshop-frames-list" class="gear-cards-grid"></div>
+
+          <div class="gear-category-title">2. Power Core Subsystem</div>
+          <div id="workshop-cores-list" class="gear-cards-grid"></div>
+
+          <div class="gear-category-title">3. Tactical Modules (Slot Budget Restricted)</div>
+          <div id="workshop-modules-list" class="gear-cards-grid"></div>
+        </div>
+      </div>
+
+      <!-- Deck Builder Tab -->
+      <div id="tab-deckbuilder" class="hub-tab-content deckbuilder-container hidden">
+        <div class="deck-active-panel">
+          <div class="deck-count-header">
+            <span>Combat Deck (Max 40)</span>
+            <span id="deck-count-indicator">40 / 40 Cards</span>
+          </div>
+          <div id="active-deck-grid"></div>
+        </div>
+        <div class="collection-panel">
+          <div style="font-size: 13px; color: #fef08a; margin-bottom: 8px;">Available Card Reserves (Max 4 copies / 2 specialized)</div>
+          <div id="collection-cards-grid"></div>
+        </div>
+      </div>
+
+      <!-- Inventory Tab -->
+      <div id="tab-inventory" class="hub-tab-content inventory-container hidden">
+        <div id="inventory-items-container"></div>
+      </div>
+    </div>
+
+    <!-- 6. GACHA SUPPLY EXTRACTION OVERLAY -->
+    <div id="gacha-screen" class="overlay-screen hidden">
+      <div class="gacha-header">
+        <div>
+          <h2>Supply Extraction Chamber</h2>
+          <span style="font-size: 11px; color: #94a3b8;">Procure specialized chassis, high-voltage cores, advanced modules, and weapon cards.</span>
+        </div>
+        <div class="hub-currency-box">
+          <span style="color: #cbd5e1;">Available:</span> <strong id="gacha-btp-amount" class="text-gold">1,000</strong> <span style="color: #f59e0b;">BTP</span>
+        </div>
+      </div>
+
+      <div class="banner-tabs-row">
+        <button class="banner-tab-btn active" data-banner="cores">⚡ CORE CRAFTING</button>
+        <button class="banner-tab-btn" data-banner="modules">⚙️ MODULE MASS-PRODUCTION</button>
+        <button class="banner-tab-btn" data-banner="deck">🃏 TACTICAL DECK SEARCH</button>
+      </div>
+
+      <div class="gacha-stage-panel">
+        <div id="banner-feature-info" class="banner-display-box"></div>
+        <div class="gacha-rates-box">
+          <h4 style="color: #fef08a; border-bottom: 1px solid var(--brass-gold); padding-bottom: 3px;">Extraction Probabilities</h4>
+          <div class="rate-row"><span>Specialized (Rate Up):</span> <strong class="text-gold">2.0%</strong></div>
+          <div class="rate-row"><span>Secondary (Equally Split):</span> <strong class="text-purple">20.0%</strong></div>
+          <div class="rate-row"><span>By-product / Minor:</span> <strong class="text-blue">78.0%</strong></div>
+          <div style="font-size: 10px; color: #94a3b8; margin-top: auto; line-height: 1.2;">
+            Duplicate items may be salvaged for: Specialized (3600 BTP), Secondary (1200 BTP), By-product (100 BTP).
+          </div>
+        </div>
+      </div>
+
+      <div class="gacha-controls-row">
+        <button id="btn-extract-1" class="btn-extract">EXTRACT x1 (640 BTP)</button>
+        <button id="btn-extract-10" class="btn-extract btn-extract-10">EXTRACT x10 (5,760 BTP &bull; 10% OFF)</button>
+        <button id="btn-close-gacha" style="background: #262626;">BACK TO STATION</button>
+      </div>
+    </div>
+
+    <!-- Gacha Results Dialog -->
+    <div id="gacha-results-modal" class="modal-dialog gacha-results-dialog hidden">
+      <div class="modal-title">
+        <span>Extraction Manifest</span>
+      </div>
+      <div id="gacha-results-grid"></div>
+      <button id="btn-gacha-results-ok" style="width: 100%; padding: 10px; font-size: 14px;">COLLECT & CLOSE</button>
+    </div>
+
+    <!-- 7. BATTLE IN-GAME HUD -->
+    <div id="battle-hud" class="hidden">
+      <!-- Top Telemetry Bar -->
+      <div class="hud-top-bar">
+        <!-- Train Hull & Shield -->
+        <div class="train-status-panel">
+          <div class="hud-panel-title">
+            <span>LOCOMOTIVE INTEGRITY</span>
+            <span id="hud-hp-text">1000 / 1000 HP</span>
+          </div>
+          <div class="hp-bar-container">
+            <div id="hud-hp-fill"></div>
+            <div id="hud-shield-fill" class="hidden"></div>
+          </div>
+          <div class="hud-hp-stats-row">
+            <span>Regen: <strong id="hud-regen-text">+10 HP/s</strong></span>
+            <span style="color: #94a3b8;">Bounties: <strong id="hud-btp-count" class="text-gold">0 BTP</strong></span>
+          </div>
+        </div>
+
+        <!-- Sector Progress Timer -->
+        <div class="sector-progress-panel">
+          <div id="hud-time-text" style="font-size: 12px; font-weight: bold; color: #fef08a;">2:20 to Next Station</div>
+          <div class="ride-progress-bar-wrap">
+            <div id="hud-ride-progress"></div>
+          </div>
+          <div style="font-size: 10px; color: #94a3b8; margin-top: 3px;">
+            Eliminations: <span id="hud-kills-count">0 Kills</span>
+          </div>
+        </div>
+
+        <!-- Charge & Draw Gauge -->
+        <div class="charge-panel">
+          <div class="hud-panel-title">
+            <span>CARD CHARGE</span>
+            <span id="hud-charge-text" class="text-gold">0%</span>
+          </div>
+          <div class="charge-bar-container">
+            <div id="hud-charge-fill"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 10px; color: #94a3b8; margin-top: 2px;">
+            <span>100% = Auto-Draw</span>
+            <span>Deck: <strong id="hud-draw-pile-count">36 Cards</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Buffs -->
+      <div id="hud-active-buffs"></div>
+
+      <!-- Bottom Card Hand Tray (Raised on hover behind turret) -->
+      <div id="card-hand-container">
+        <div class="hand-dock-header">
+          <span id="hand-header-status">🃏 TACTICAL HAND MANAGEMENT (HOTKEYS 1-6)</span>
+          <span style="color: #fbbf24; font-size: 10px;">Right-Click or 🔥 to Burn (+50% Charge)</span>
+        </div>
+        <div id="hand-slots"></div>
+      </div>
+    </div>
+
+    <!-- 8. VICTORY / STATION ARRIVAL MODAL -->
+    <div id="victory-modal" class="modal-dialog hidden">
+      <div class="modal-title" style="color: #4ade80;">
+        <span>Station Reached - Sector Clear!</span>
+      </div>
+      <div id="victory-breakdown-content"></div>
+      
+      <div style="margin-top: 14px;">
+        <div style="font-size: 12px; color: #fbbf24; margin-bottom: 6px;">🎁 Bonus Card Pack Recovered:</div>
+        <div id="victory-card-pack-grid" class="victory-card-pack-grid"></div>
+      </div>
+
+      <div class="victory-actions">
+        <button id="btn-ride-stop" style="flex: 1; padding: 12px; background: #78350f; border-color: #d97706;">
+          🛑 STOP (BANK & RETURN TO STATION 1)
+        </button>
+        <button id="btn-ride-continue" style="flex: 1; padding: 12px; background: #15803d; border-color: #4ade80;">
+          🚂 CONTINUE TO NEXT STATION
+        </button>
+      </div>
+    </div>
+
+    <!-- 9. DEFEAT MODAL -->
+    <div id="defeat-modal" class="modal-dialog hidden">
+      <div class="modal-title" style="color: #ef4444;">
+        <span>Train Defeated - Run Terminated</span>
+      </div>
+      <div id="defeat-info-content"></div>
+      <button id="btn-defeat-return" style="width: 100%; margin-top: 16px; padding: 12px;">
+        RETURN TO BASE STATION
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

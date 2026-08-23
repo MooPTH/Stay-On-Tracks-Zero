@@ -1,0 +1,160 @@
+﻿/* Supply Extraction (Gacha) */
+#gacha-screen {
+  background: radial-gradient(circle at center, #26160c 0%, #0c0805 100%);
+  padding: 20px 30px;
+}
+
+.gacha-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--brass-gold);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.gacha-header h2 {
+  font-size: 24px;
+  color: #fef08a;
+  letter-spacing: 2px;
+}
+
+.banner-tabs-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.banner-tab-btn {
+  flex: 1;
+  padding: 10px;
+  font-size: 13px;
+}
+
+.banner-tab-btn.active {
+  background: linear-gradient(180deg, #9333ea 0%, #4c1d95 100%);
+  border-color: #c084fc;
+  box-shadow: 0 0 15px rgba(192, 132, 252, 0.5);
+  color: #fff;
+}
+
+.gacha-stage-panel {
+  display: flex;
+  gap: 20px;
+  height: 330px;
+  background: rgba(20, 13, 8, 0.85);
+  border: 3px solid var(--copper);
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.banner-display-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(147, 51, 234, 0.15) 0%, rgba(0,0,0,0.6) 100%);
+  border: 2px dashed #78350f;
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.banner-title {
+  font-size: 20px;
+  color: #fef08a;
+  margin-bottom: 8px;
+}
+
+.banner-desc {
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.banner-highlight {
+  font-size: 13px;
+  color: #facc15;
+  background: rgba(41, 16, 4, 0.8);
+  padding: 8px 12px;
+  border-left: 3px solid var(--brass-gold);
+}
+
+.gacha-rates-box {
+  width: 240px;
+  background: #1c130b;
+  border: 1px solid #78350f;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rate-row {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(120, 53, 15, 0.3);
+}
+
+.gacha-controls-row {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.btn-extract {
+  padding: 12px 32px;
+  font-size: 15px;
+}
+
+.btn-extract-10 {
+  background: linear-gradient(180deg, #9333ea 0%, #4c1d95 100%);
+  border-color: #c084fc;
+}
+.btn-extract-10:hover:not(:disabled) {
+  background: linear-gradient(180deg, #a855f7 0%, #581c87 100%);
+  box-shadow: 0 0 15px rgba(192, 132, 252, 0.6);
+}
+
+/* Results Grid Overlay */
+.gacha-results-dialog {
+  width: 900px;
+  max-width: 95%;
+}
+
+#gacha-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  max-height: 380px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+  padding: 4px;
+}
+
+.gacha-result-card {
+  background: #24160d;
+  border: 2px solid #78350f;
+  border-radius: 6px;
+  padding: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: popIn 0.25s ease-out;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.result-icon { font-size: 28px; margin-bottom: 4px; }
+.result-name { font-size: 11px; font-weight: bold; color: #fef08a; margin-bottom: 2px; }
+.result-rarity { font-size: 9px; margin-bottom: 6px; text-transform: uppercase; }
+.result-desc { font-size: 9px; color: #94a3b8; line-height: 1.2; margin-bottom: 8px; }
+.btn-gacha-sell { padding: 3px 6px; font-size: 9.5px; width: 100%; }
